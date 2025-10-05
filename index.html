@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Manager</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Student Manager</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Add / Edit Student</h2>
+      <form id="student-form">
+        <input type="hidden" id="student-id" />
+        <div class="grid">
+          <div class="field">
+            <label for="first_name">First Name</label>
+            <input id="first_name" required />
+          </div>
+          <div class="field">
+            <label for="last_name">Last Name</label>
+            <input id="last_name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" />
+          </div>
+          <div class="field">
+            <label for="dob">DOB</label>
+            <input id="dob" type="date" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" id="save-btn">Save</button>
+          <button type="button" id="reset-btn" class="secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="table-header">
+        <h2>Students</h2>
+        <button id="refresh-btn" class="secondary">Refresh</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>DOB</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <template id="row-template">
+    <tr>
+      <td class="cell-id"></td>
+      <td class="cell-name"></td>
+      <td class="cell-email"></td>
+      <td class="cell-phone"></td>
+      <td class="cell-dob"></td>
+      <td class="cell-actions">
+        <button class="small edit">Edit</button>
+        <button class="small danger delete">Delete</button>
+      </td>
+    </tr>
+  </template>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
